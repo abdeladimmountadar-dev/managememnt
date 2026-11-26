@@ -1,0 +1,299 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MY FINANCE</title>
+
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+
+<main class="container">
+
+    <header class="header">
+        <div>
+            <h1>MY FINANCE</h1>
+            <p>Manage your money. Build your future.</p>
+        </div>
+        <div class="currency">MAD / DH</div>
+    </header>
+
+    <section class="balance-card">
+        <p>Total Balance</p>
+        <h2 id="totalBalance">0.00 DH</h2>
+
+        <div class="balance-details">
+            <div>
+                <span>Total Income</span>
+                <strong id="totalIncome">0.00 DH</strong>
+            </div>
+            <div>
+                <span>Total Consuming</span>
+                <strong id="totalConsuming">0.00 DH</strong>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-grid">
+        <div class="stat-card saving">
+            <span>Saving</span>
+            <h3 id="totalSaving">0.00 DH</h3>
+            <small>30% Allocation</small>
+        </div>
+
+        <div class="stat-card investing">
+            <span>Investing</span>
+            <h3 id="totalInvesting">0.00 DH</h3>
+            <small>30% Allocation</small>
+        </div>
+
+        <div class="stat-card consuming">
+            <span>Consuming</span>
+            <h3 id="totalConsumingCard">0.00 DH</h3>
+            <small>30% Allocation</small>
+        </div>
+
+        <div class="stat-card sadaqa">
+            <span>Sadaqa</span>
+            <h3 id="totalSadaqa">0.00 DH</h3>
+            <small>10% Allocation</small>
+        </div>
+    </section>
+
+    <!-- ADD TRANSACTIONS -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Add Transaction</h2>
+            <p>Record your income and expenses.</p>
+        </div>
+
+        <div class="forms-grid">
+
+            <div class="form-card income-form">
+                <h3>+ Income</h3>
+                <input type="number" id="incomeAmount" placeholder="Amount in DH" min="0" step="0.01">
+                <input type="date" id="incomeDate" aria-label="Income date">
+                <button type="button" id="addIncomeButton">+ Add Income</button>
+            </div>
+
+            <div class="form-card consuming-form">
+                <h3>- Consuming</h3>
+                <input type="number" id="consumingAmount" placeholder="Amount in DH" min="0" step="0.01">
+                <input type="date" id="consumingDate" aria-label="Consuming date">
+                <button type="button" id="addConsumingButton">+ Add Consuming</button>
+            </div>
+
+            <div class="form-card saving-form">
+                <h3>Saving</h3>
+                <input type="number" id="savingAmount" placeholder="Amount in DH" min="0" step="0.01">
+                <input type="date" id="savingDate" aria-label="Saving date">
+                <button type="button" id="addSavingButton">+ Add Saving</button>
+            </div>
+
+            <div class="form-card investing-form">
+                <h3>Investing</h3>
+                <input type="number" id="investingAmount" placeholder="Amount in DH" min="0" step="0.01">
+                <input type="date" id="investingDate" aria-label="Investing date">
+                <button type="button" id="addInvestingButton">+ Add Investing</button>
+            </div>
+
+            <div class="form-card sadaqa-form">
+                <h3>Sadaqa</h3>
+                <input type="number" id="sadaqaAmount" placeholder="Amount in DH" min="0" step="0.01">
+                <input type="date" id="sadaqaDate" aria-label="Sadaqa date">
+                <button type="button" id="addSadaqaButton">+ Add Sadaqa</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- CHART -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Income Allocation</h2>
+            <p>Your income distribution: 30% / 30% / 30% / 10%.</p>
+        </div>
+
+        <div class="chart-layout">
+            <div class="chart-container">
+                <canvas id="allocationChart" width="520" height="520"></canvas>
+            </div>
+
+            <div class="chart-legend">
+                <div>
+                    <span class="legend-color saving-color"></span>
+                    <span>Saving 30%</span>
+                    <strong id="chartSaving">0.00 DH</strong>
+                </div>
+
+                <div>
+                    <span class="legend-color investing-color"></span>
+                    <span>Investing 30%</span>
+                    <strong id="chartInvesting">0.00 DH</strong>
+                </div>
+
+                <div>
+                    <span class="legend-color consuming-color"></span>
+                    <span>Consuming 30%</span>
+                    <strong id="chartConsuming">0.00 DH</strong>
+                </div>
+
+                <div>
+                    <span class="legend-color sadaqa-color"></span>
+                    <span>Sadaqa 10%</span>
+                    <strong id="chartSadaqa">0.00 DH</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORTS -->
+    <section class="section">
+        <div class="section-header">
+            <h2>Financial Reports</h2>
+            <p>Check your financial activity by date.</p>
+        </div>
+
+        <div class="report-controls">
+            <div class="report-field">
+                <label for="reportPeriod">Report Period</label>
+                <select id="reportPeriod">
+                    <option value="daily">Daily</option>
+                    <option value="weekly">Weekly</option>
+                    <option value="monthly" selected>Monthly</option>
+                </select>
+            </div>
+
+            <div class="report-field">
+                <label for="reportDate">Select Date</label>
+                <input type="date" id="reportDate">
+            </div>
+        </div>
+
+        <div class="report-range" id="reportRange">MONTHLY REPORT</div>
+
+        <div class="report-summary">
+            <div class="report-item">
+                <span>Total Income</span>
+                <strong id="reportIncome">0.00 DH</strong>
+            </div>
+
+            <div class="report-item">
+                <span>Consuming</span>
+                <strong id="reportConsuming">0.00 DH</strong>
+            </div>
+
+            <div class="report-item">
+                <span>Saving</span>
+                <strong id="reportSaving">0.00 DH</strong>
+            </div>
+
+            <div class="report-item">
+                <span>Investing</span>
+                <strong id="reportInvesting">0.00 DH</strong>
+            </div>
+
+            <div class="report-item">
+                <span>Sadaqa</span>
+                <strong id="reportSadaqa">0.00 DH</strong>
+            </div>
+
+            <div class="report-item report-balance">
+                <span>Period Balance</span>
+                <strong id="reportBalance">0.00 DH</strong>
+            </div>
+        </div>
+
+        <h3 class="report-history-title">Transactions in this period</h3>
+
+        <div class="report-transactions" id="reportTransactions">
+            <p class="report-empty">No transactions in this period.</p>
+        </div>
+
+        <button type="button" class="pdf-button" id="downloadPdfButton">
+            Download PDF Report
+        </button>
+
+        <p class="report-note">Export your selected financial report as a PDF file.</p>
+    </section>
+
+    <!-- HISTORY -->
+    <section class="section">
+        <div class="section-header history-header">
+            <div>
+                <h2>Transaction History</h2>
+                <p>Manage all your financial transactions.</p>
+            </div>
+
+            <button type="button" id="clearHistoryButton" class="clear-button">
+                Clear History
+            </button>
+        </div>
+
+        <div id="emptyMessage" class="empty-message">
+            No transactions yet. Start by adding your first transaction.
+        </div>
+
+        <div id="transactionList" class="transaction-list"></div>
+    </section>
+
+    <footer>MY FINANCE © 2026</footer>
+
+</main>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal-overlay">
+    <div class="modal-card">
+        <h2>Edit Transaction</h2>
+
+        <div class="modal-field">
+            <label for="editType">Category</label>
+            <select id="editType">
+                <option value="income">Income</option>
+                <option value="consuming">Consuming</option>
+                <option value="saving">Saving</option>
+                <option value="investing">Investing</option>
+                <option value="sadaqa">Sadaqa</option>
+            </select>
+        </div>
+
+        <div class="modal-field">
+            <label for="editAmount">Amount (DH)</label>
+            <input type="number" id="editAmount" min="0" step="0.01" placeholder="Enter amount">
+        </div>
+
+        <div class="modal-field">
+            <label for="editDate">Transaction Date</label>
+            <input type="date" id="editDate">
+        </div>
+
+        <div class="modal-actions">
+            <button type="button" id="cancelEditButton" class="cancel-edit-button">
+                Cancel
+            </button>
+            <button type="button" id="saveEditButton" class="save-edit-button">
+                Save Changes
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- SADAQA POPUP -->
+<div id="sadaqaPopup" class="popup-overlay">
+    <div class="popup-card">
+        <div class="popup-heart">♥</div>
+        <h2>Sadaqa</h2>
+
+        <p class="arabic-message">إن الله هو الرزاق الغني</p>
+        <p class="popup-subtitle">تقبل الله منك وجعلها في ميزان حسناتك</p>
+
+        <button type="button" id="closeSadaqaPopup">Continue</button>
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

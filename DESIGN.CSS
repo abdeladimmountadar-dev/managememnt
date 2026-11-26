@@ -1,0 +1,769 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --background: #0b1120;
+    --card: #131d30;
+    --card-light: #19263b;
+    --text: #f1f5f9;
+    --muted: #8c9bb1;
+    --blue: #3988ed;
+    --purple: #a78bfa;
+    --orange: #efaa45;
+    --green: #22c58b;
+    --border: #26344a;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+.container {
+    width: 92%;
+    max-width: 1150px;
+    margin: 0 auto;
+    padding: 35px 0;
+}
+
+/* HEADER */
+
+.header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 30px;
+}
+
+.header h1 {
+    font-size: 28px;
+    letter-spacing: 2px;
+}
+
+.header p,
+.section-header p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 7px;
+}
+
+.currency {
+    background: var(--card);
+    border: 1px solid var(--border);
+    padding: 10px 16px;
+    border-radius: 10px;
+    color: var(--green);
+    font-size: 13px;
+    font-weight: bold;
+}
+
+/* BALANCE */
+
+.balance-card {
+    background: linear-gradient(120deg, #172d4d, #18223b);
+    border: 1px solid #29446b;
+    border-radius: 18px;
+    padding: 30px;
+    margin-bottom: 22px;
+}
+
+.balance-card > p {
+    color: #a9bdd8;
+    font-size: 14px;
+}
+
+.balance-card h2 {
+    font-size: 38px;
+    margin: 12px 0 28px;
+}
+
+.balance-details {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 45px;
+}
+
+.balance-details div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.balance-details span {
+    color: #a9bdd8;
+    font-size: 12px;
+}
+
+.balance-details strong {
+    font-size: 16px;
+}
+
+/* STATISTICS */
+
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin-bottom: 35px;
+}
+
+.stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px;
+    border-top: 3px solid;
+}
+
+.stat-card span {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.stat-card h3 {
+    font-size: 20px;
+    margin: 13px 0 8px;
+    overflow-wrap: anywhere;
+}
+
+.stat-card small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.saving {
+    border-top-color: var(--blue);
+}
+
+.investing {
+    border-top-color: var(--purple);
+}
+
+.consuming {
+    border-top-color: var(--orange);
+}
+
+.sadaqa {
+    border-top-color: var(--green);
+}
+
+/* SECTIONS */
+
+.section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 25px;
+    margin-bottom: 25px;
+}
+
+.section-header {
+    margin-bottom: 22px;
+}
+
+.section-header h2 {
+    font-size: 20px;
+}
+
+/* FORMS */
+
+.forms-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+.form-card {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    padding: 20px;
+    border-radius: 12px;
+}
+
+.form-card h3 {
+    font-size: 15px;
+    margin-bottom: 15px;
+}
+
+.form-card input,
+.report-field select,
+.report-field input,
+.modal-field input,
+.modal-field select {
+    width: 100%;
+    padding: 13px;
+    background: #0e1728;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: white;
+    outline: none;
+    margin-bottom: 12px;
+    font-size: 14px;
+}
+
+.form-card input:focus,
+.report-field input:focus,
+.report-field select:focus,
+.modal-field input:focus,
+.modal-field select:focus {
+    border-color: var(--blue);
+}
+
+.form-card input[type="date"],
+.report-field input[type="date"],
+.modal-field input[type="date"] {
+    color-scheme: dark;
+    cursor: pointer;
+}
+
+.form-card button {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.form-card button:hover,
+.pdf-button:hover {
+    filter: brightness(1.15);
+}
+
+.income-form button {
+    background: var(--green);
+    color: #071b14;
+}
+
+.consuming-form button {
+    background: var(--orange);
+    color: #211506;
+}
+
+.saving-form button {
+    background: var(--blue);
+}
+
+.investing-form button {
+    background: var(--purple);
+    color: #1c1035;
+}
+
+.sadaqa-form button {
+    background: #159e70;
+}
+
+/* CHART */
+
+.chart-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 45px;
+    flex-wrap: wrap;
+}
+
+.chart-container {
+    width: 260px;
+    height: 260px;
+}
+
+.chart-container canvas {
+    width: 100%;
+    height: 100%;
+}
+
+.chart-legend {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 200px;
+}
+
+.chart-legend div {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.chart-legend strong {
+    margin-left: auto;
+    color: var(--text);
+    font-size: 13px;
+}
+
+.legend-color {
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+    flex-shrink: 0;
+}
+
+.saving-color {
+    background: var(--blue);
+}
+
+.investing-color {
+    background: var(--purple);
+}
+
+.consuming-color {
+    background: var(--orange);
+}
+
+.sadaqa-color {
+    background: var(--green);
+}
+
+/* REPORTS */
+
+.report-controls {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 15px;
+    margin-bottom: 18px;
+}
+
+.report-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.report-field label,
+.modal-field label {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.report-field select,
+.report-field input {
+    margin: 0;
+}
+
+.report-range {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 13px;
+    margin-bottom: 18px;
+    color: var(--blue);
+    font-size: 13px;
+    text-align: center;
+}
+
+.report-summary {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+}
+
+.report-item {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.report-item span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.report-item strong {
+    font-size: 16px;
+    overflow-wrap: anywhere;
+}
+
+.report-balance {
+    border-color: #29446b;
+}
+
+.report-history-title {
+    font-size: 15px;
+    margin: 25px 0 12px;
+}
+
+.report-transactions {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.report-transaction {
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+}
+
+.report-transaction span:last-child {
+    font-weight: bold;
+}
+
+.report-empty {
+    color: var(--muted);
+    text-align: center;
+    padding: 20px 5px;
+    font-size: 13px;
+}
+
+.pdf-button {
+    width: 100%;
+    margin-top: 20px;
+    padding: 14px;
+    background: #d94b57;
+    border: none;
+    border-radius: 9px;
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.report-note {
+    color: var(--muted);
+    text-align: center;
+    font-size: 11px;
+    margin-top: 12px;
+}
+
+/* HISTORY */
+
+.history-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.clear-button {
+    background: #39202a;
+    border: 1px solid #673044;
+    color: #ff8198;
+    padding: 10px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.transaction-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.transaction-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    background: var(--card-light);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 15px;
+}
+
+.transaction-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.transaction-info strong {
+    font-size: 14px;
+}
+
+.transaction-info small {
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.transaction-right {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.transaction-amount {
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.positive {
+    color: var(--green);
+}
+
+.negative {
+    color: #ff8198;
+}
+
+.delete-button,
+.edit-button {
+    background: transparent;
+    border: 1px solid var(--border);
+    padding: 7px 10px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.delete-button {
+    color: #ff8198;
+}
+
+.edit-button {
+    color: var(--blue);
+}
+
+.empty-message {
+    color: var(--muted);
+    text-align: center;
+    padding: 30px 10px;
+    font-size: 13px;
+}
+
+/* EDIT MODAL */
+
+.modal-overlay,
+.popup-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    background: rgba(0, 0, 0, 0.78);
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.modal-overlay.show,
+.popup-overlay.show {
+    display: flex;
+}
+
+.modal-card {
+    width: 100%;
+    max-width: 420px;
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 25px;
+}
+
+.modal-card h2 {
+    margin-bottom: 20px;
+    font-size: 20px;
+}
+
+.modal-field {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 14px;
+}
+
+.modal-field input,
+.modal-field select {
+    margin: 0;
+}
+
+.modal-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.modal-actions button {
+    flex: 1;
+    padding: 12px;
+    border: none;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.save-edit-button {
+    background: var(--blue);
+    color: white;
+}
+
+.cancel-edit-button {
+    background: #344258;
+    color: white;
+}
+
+/* SADAQA POPUP */
+
+.popup-card {
+    width: 100%;
+    max-width: 390px;
+    background: #131d30;
+    border: 1px solid var(--green);
+    border-radius: 20px;
+    padding: 35px 25px;
+    text-align: center;
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+    animation: popupAppear 0.25s ease;
+}
+
+@keyframes popupAppear {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+.popup-heart {
+    font-size: 42px;
+    color: var(--green);
+    margin-bottom: 12px;
+}
+
+.popup-card h2 {
+    color: var(--green);
+    font-size: 24px;
+    margin-bottom: 22px;
+}
+
+.arabic-message {
+    color: white;
+    font-size: 23px;
+    font-weight: bold;
+    line-height: 1.8;
+    direction: rtl;
+    margin-bottom: 15px;
+}
+
+.popup-subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.8;
+    margin-bottom: 22px;
+}
+
+.popup-card button {
+    background: var(--green);
+    color: #071b14;
+    border: none;
+    border-radius: 8px;
+    padding: 11px 30px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+/* FOOTER */
+
+footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 12px;
+    padding: 15px;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 750px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .balance-card h2 {
+        font-size: 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    .container {
+        width: 94%;
+        padding: 20px 0;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
+
+    .header p {
+        font-size: 11px;
+    }
+
+    .balance-card {
+        padding: 22px;
+    }
+
+    .balance-card h2 {
+        font-size: 27px;
+    }
+
+    .balance-details {
+        gap: 25px;
+    }
+
+    .stats-grid {
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 15px;
+    }
+
+    .stat-card h3 {
+        font-size: 16px;
+    }
+
+    .forms-grid,
+    .report-controls {
+        grid-template-columns: 1fr;
+    }
+
+    .section {
+        padding: 18px;
+    }
+
+    .chart-container {
+        width: 220px;
+        height: 220px;
+    }
+
+    .report-summary {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .history-header {
+        align-items: flex-start;
+    }
+
+    .transaction-item {
+        padding: 12px;
+        flex-wrap: wrap;
+    }
+
+    .transaction-right {
+        gap: 7px;
+    }
+
+    .transaction-amount {
+        font-size: 12px;
+    }
+}
